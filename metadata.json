@@ -1,0 +1,6 @@
+{
+  "name": "Champions of the Rift 3D",
+  "description": "An original 3D browser fighting game with ten champions, bespoke multi-act special power cinematics, procedural PBR visuals, and ascension victory shows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
