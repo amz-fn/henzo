@@ -60,6 +60,10 @@ export class MultiplayerClient {
       if (configuredUrl) {
         const normalized = configuredUrl.replace(/^http/i, 'ws').replace(/\/+$/, '');
         wsUrl = normalized.endsWith('/ws') ? normalized : `${normalized}/ws`;
+      } else if (window.location.hostname.endsWith('.github.io')) {
+        this.onConnChange(false);
+        reject(new Error('No multiplayer WebSocket server configured for GitHub Pages.'));
+        return;
       } else {
         wsUrl = `${window.location.origin.replace(/^http/, 'ws')}/ws`;
       }

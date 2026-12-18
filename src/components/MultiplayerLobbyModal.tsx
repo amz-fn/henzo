@@ -56,7 +56,9 @@ export const MultiplayerLobbyModal: React.FC<MultiplayerLobbyModalProps> = ({
         <p className="mt-3 text-xs text-[#b4bad8]">
           {connected
             ? 'Both players watch all 50-second power cinematics and victory scenes together with zero skipping.'
-            : 'Connecting to battle server...'}
+            : errorMsg
+              ? 'Live PvP server not connected.'
+              : 'Connecting to battle server...'}
         </p>
 
         {errorMsg && (
