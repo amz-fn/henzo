@@ -524,7 +524,9 @@ export default function App() {
     try {
       await mpClientRef.current.connect();
     } catch {
-      setMpError('Unable to reach multiplayer server.');
+      setMpError(
+        'Live PvP requires a running Node WebSocket server (set VITE_WS_URL for GitHub Pages). Duel AI, Showcase, and Tournament modes work offline.',
+      );
     }
   }, []);
 

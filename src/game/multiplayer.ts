@@ -55,7 +55,14 @@ export class MultiplayerClient {
       return Promise.resolve();
     }
     return new Promise((resolve, reject) => {
-      const wsUrl = `${window.location.origin.replace(/^http/, 'ws')}/ws`;
+      const configuredUrl = (import.meta.env.VITE_WS_URL as string | undefined)?.trim();
+      let wsUrl: string;
+      if (configuredUrl) {
+        const normalized = configuredUrl.replace(/^http/i, 'ws').replace(/\/+$/, '');
+        wsUrl = normalized.endsWith('/ws') ? normalized : `${normalized}/ws`;
+      } else {
+        wsUrl = `${window.location.origin.replace(/^http/, 'ws')}/ws`;
+      }
       const ws = new WebSocket(wsUrl);
       this.ws = ws;
 
